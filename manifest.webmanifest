@@ -1,0 +1,17 @@
+{
+  "name": "카페 원가계산기 — 한잔 셈",
+  "short_name": "한잔 셈",
+  "description": "메뉴 1잔의 원가·마진율·목표 마진 판매가·손익분기 잔 수를 계산하는 무료 카페 원가계산기.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF5EC",
+  "theme_color": "#FBF5EC",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

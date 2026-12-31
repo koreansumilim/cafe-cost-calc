@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF5EC">
+  <title>카페 원가계산기 — 한 잔 원가·마진·권장 판매가 계산 | 한잔 셈</title>
+  <meta name="description" content="카페 원가계산기 — 원재료·로스·부자재·인건비·고정비·수수료를 모아 1잔 총원가와 마진율, 목표 마진 달성 판매가, 손익분기 잔 수를 바로 계산하세요. 2027년 최저임금 10,700원 반영, 회원가입 없이 무료.">
+  <meta name="keywords" content="카페 원가계산기, 커피 원가 계산, 카페 메뉴 마진, 1잔 원가, 원가율 계산기, 목표 마진 판매가, 손익분기 잔 수, 카페 창업 원가, 아메리카노 원가, 카페 수익 계산, 한잔 셈">
+  <meta name="author" content="한잔 셈">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0">
+  <link rel="canonical" href="https://koreansumilim.github.io/cafe-cost-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="한잔 셈 — 카페 원가계산기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="카페 원가계산기 — 한 잔 원가·마진·권장 판매가 계산 | 한잔 셈">
+  <meta property="og:description" content="원재료·로스·부자재·인건비·고정비·수수료를 모아 1잔 총원가와 마진율, 목표 마진 판매가, 손익분기 잔 수를 한 화면에서 계산하세요. 무료·회원가입 없음.">
+  <meta property="og:url" content="https://koreansumilim.github.io/cafe-cost-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/cafe-cost-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="한잔 셈 — 카페 원가계산기: 한 잔 원가·마진·목표 판매가·손익분기 계산">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="카페 원가계산기 — 한 잔 원가·마진·권장 판매가 계산 | 한잔 셈">
+  <meta name="twitter:description" content="한 잔 총원가, 마진율, 목표 마진 달성 판매가, 손익분기 잔 수를 1분 만에 모의계산. 무료·회원가입 없음.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/cafe-cost-calc/previews/og.png">
+  <meta name="twitter:image:alt" content="한잔 셈 — 카페 원가계산기">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "카페 원가계산기 — 한잔 셈",
+    "url": "https://koreansumilim.github.io/cafe-cost-calc/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "한잔 셈" },
+    "description": "메뉴 1잔의 원재료·로스·포장·부자재·인건비·고정비 배분·판매 수수료를 모아 1잔 총원가와 마진율, 목표 마진 달성 판매가, 손익분기 잔 수를 계산하는 무료 카페 원가계산기.",
+    "featureList": [
+      "메뉴 1잔 총원가 계산 (원재료·로스율·포장·부자재·인건비·고정비 배분·판매 수수료)",
+      "현재 판매가 기준 1잔 마진·마진율·원가율",
+      "목표 마진 달성 판매가 (100원 단위 올림)",
+      "손익분기 잔 수 (월 고정비 ÷ 1잔 공헌이익)",
+      "메뉴 저장·비교 (브라우저에만 저장, 최대 10개)"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "카페 원가계산기는 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "메뉴 이름과 판매가를 적고, 한 잔에 들어가는 원재료(구매 가격·구매량·1잔 사용량)와 로스율, 포장·부자재, 시급과 1잔 평균 제조·제공 시간, 월 고정비와 하루 판매 잔 수, 판매 수수료율을 넣으면 1잔 총원가·마진율·원가율, 목표 마진 달성 판매가, 손익분기 잔 수가 바로 바뀝니다. 기본 예시(아메리카노 3,500원)가 들어 있어 숫자만 바꿔 보면 되고, 입력값은 서버로 보내지 않고 브라우저에만 저장합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1잔 총원가는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1잔 총원가 = 원재료비(로스 반영) + 포장·부자재 + 인건비 + 고정비 배분 + 판매 수수료입니다. 기본 예시로 원두 25,000원을 1,000g에 사서 18g 쓰면 450원이고, 로스율 5%를 반영하면 472.5원입니다. 인건비는 10,700원 × 3분 ÷ 60 = 535원, 고정비 배분은 1,650,000원 ÷ 2,080잔 = 793.3원, 부자재 250원, 수수료 0원을 더해 1잔 총원가 2,050.8원(화면 표시 2,051원)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "로스율은 무엇이고 몇 퍼센트로 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "로스율은 원두·우유 폐기, 추출 손실처럼 사서 들인 양 중 실제로 잔에 담기지 않는 비율입니다. 원재료 합계에 (1 + 로스율)을 곱해 반영해요. 기본값 5%는 시작점으로 제안한 값이며, 가게의 한 달 구매량과 판매량을 비교해 실측에 가깝게 바꾸는 것이 정확합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "마진율과 원가율은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "마진율 = (판매가 − 1잔 총원가) ÷ 판매가 × 100이고, 원가율 = 1잔 총원가 ÷ 판매가 × 100입니다. 두 비율의 합은 100%입니다. 기본 예시(판매가 3,500원, 1잔 총원가 2,051원)라면 마진율 41.4%, 원가율 58.6%입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "목표 마진 달성 판매가는 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수수료를 뺀 원가를 (1 − 목표 마진율 − 수수료율)로 나눈 뒤 100원 단위로 올림합니다. 수수료율이 0%라면 1잔 총원가 ÷ (1 − 목표 마진율)과 같습니다. 기본 예시에서 목표 마진율 60%면 2,050.8원 ÷ 0.4 = 5,126.9원을 100원 올림한 5,200원이고, 이 가격의 실제 마진율은 60.6%입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 잔 수는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월 고정비 ÷ (판매가 − 변동원가)를 올림합니다. 변동원가는 원재료비(로스 반영) + 포장·부자재 + 판매 수수료입니다. 판매가가 변동원가보다 낮으면 팔수록 손해라서 손익분기 대신 경고를 보여 줍니다. 기본 예시는 변동원가 722.5원, 1잔 공헌이익 2,777.5원이라 1,650,000원 ÷ 2,777.5원 = 594.1잔을 올림한 595잔입니다. 인건비와 고정비 배분은 잔당 원가에 포함되며, 손익분기는 고정비를 건지는 잔 수이므로 인건비까지 건지려면 그보다 더 팔아야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 최저임금은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 1월 1일부터 12월 31일까지 적용되는 최저임금은 시간급 10,700원, 월 환산 2,236,300원(주 소정근로 40시간, 월 환산 기준시간 209시간, 주당 유급주휴 8시간 포함)입니다. 고용노동부 고시 제2026-60호(2026년 8월 5일)로 고시되었고 2026년 시간급 10,320원보다 380원(3.7%) 인상되었습니다. 최저임금은 매년 고시되므로 시급 기본값은 참고값이며, 실제 지급 시급으로 바꿔 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "판매가에 부가세가 포함된 금액인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "판매가는 손님이 내는 금액(부가세 포함) 기준으로 적습니다. 이 계산기는 부가세를 따로 떼지 않은 단순화 금액으로 원가율과 마진율을 보여 줍니다. 부가세 과세사업자라면 판매가 3,500원 중 부가세가 약 318원(공급가액 약 3,182원)이므로 매입세액 공제까지 따지면 실제 마진은 달라질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "카드 수수료나 배달앱 수수료는 얼마로 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카드 우대수수료율은 가맹점 규모에 따라 다르고 배달앱·간편결제는 각각 별도 요율을 씁니다. 기본값 0%는 수수료를 넣지 않은 상태이니, 실제 계약 요율을 직접 입력해 주세요. 이 계산기는 어떤 수수료율도 사실처럼 단정하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "저장한 메뉴는 어디에 보관되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 브라우저의 localStorage에만 저장되며 서버로 보내지 않습니다(최대 10개). 같은 이름으로 다시 저장하면 최신 값으로 바뀌고, '전체 지우기'로 입력값과 저장한 메뉴를 모두 지울 수 있습니다. 다른 기기나 다른 브라우저와는 공유되지 않습니다."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="한잔 셈 — 카페 원가계산기 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34" focusable="false">
+            <rect width="64" height="64" rx="18" fill="#8F5A2E"/>
+            <path d="M17 28h26v9c0 7-5.5 12-13 12s-13-5-13-12z" fill="#FFF3E0"/>
+            <path d="M43 31h4.5a6 6 0 0 1 0 12H43v-4h4.5a2 2 0 0 0 0-4H43z" fill="#FFF3E0"/>
+            <path d="M24 14c-1.5 2.5 1.5 3.5 0 6M31 13c-1.5 2.5 1.5 3.5 0 6M38 14c-1.5 2.5 1.5 3.5 0 6" fill="none" stroke="#F3C98F" stroke-width="3" stroke-linecap="round"/>
+            <path d="M21 53h20" stroke="#F3C98F" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>한잔 셈</strong>
+          <small>카페 원가·마진 계산</small>
+        </span>
+      </a>
+      <span class="header-badge" title="2027년 최저임금 시간급 10,700원 · 2026-12-31 확인">2027 최저임금 10,700원</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="hero-kicker">카페 원가계산기 · 소형 카페 사장님용</p>
+      <h1 id="heroTitle">카페 원가계산기,<br><em>한 잔</em>에 남는 돈부터 셈해요</h1>
+      <p class="hero-sub">원두·우유 같은 원재료와 로스, 컵·빨대 같은 부자재, 인건비, 월세 같은 고정비 배분, 카드·배달 수수료까지 한 잔 원가를 한 화면에 모았어요. 지금 판매가로 1잔 마진이 얼마인지, 목표 마진을 얻으려면 얼마에 팔아야 하는지, 고정비를 건지려면 한 달에 몇 잔을 팔아야 하는지 바로 보여 드려요.</p>
+      <div class="hero-chips">
+        <span class="chip chip-caramel">원재료 <strong>로스율</strong> 반영</span>
+        <span class="chip chip-latte"><strong>목표 마진</strong> 판매가 계산</span>
+        <span class="chip chip-sage"><strong>손익분기</strong> 잔 수</span>
+        <span class="chip chip-cream">무료 · 회원가입 없음</span>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="warn-box noscript-warn">이 계산기는 브라우저에서 JavaScript로 계산합니다. JavaScript를 켜고 다시 열어 주세요.</p>
+    </noscript>
+
+    <div class="layout">
+      <div class="col-inputs">
+
+        <!-- 01 메뉴와 판매가 -->
+        <section class="dash-card" id="cardBasic" aria-labelledby="hBasic">
+          <div class="card-head">
+            <span class="card-no">01</span>
+            <h2 id="hBasic">메뉴와 판매가</h2>
+            <span class="card-tag">부가세 포함 기준</span>
+          </div>
+          <div class="field">
+            <label for="menuName">메뉴 이름</label>
+            <input type="text" id="menuName" maxlength="30" value="아메리카노" autocomplete="off" placeholder="예: 아메리카노">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="price">현재 판매가 <span class="unit">원</span></label>
+              <input type="number" id="price" inputmode="numeric" min="0" max="10000000" step="100" value="3500" autocomplete="off">
+              <p class="hint">손님이 내는 금액(<strong>부가세 포함</strong>)으로 적어 주세요. 부가세는 아래 ‘기준·출처’에서 따로 안내해요.</p>
+            </div>
+            <div class="field">
+              <label for="targetMargin">목표 마진율 <span class="unit">%</span></label>
+              <input type="number" id="targetMargin" inputmode="decimal" min="0" max="99" step="1" value="60" autocomplete="off">
+              <p class="hint">목표 마진 판매가를 계산할 때 쓰는 목표예요.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 원재료·포장 -->
+        <section class="dash-card" id="cardIng" aria-labelledby="hIng">
+          <div class="card-head">
+            <span class="card-no">02</span>
+            <h2 id="hIng">원재료 · 포장</h2>
+            <span class="card-tag" id="ingCount">3 / 8줄</span>
+          </div>
+          <p class="section-lead">한 잔에 들어가는 재료를 적으면 구매 가격과 구매량으로 잔당 원재료비를 계산해요. 단위가 다르면 <strong>kg ↔ g, L ↔ ml</strong>로 자동 환산합니다.</p>
+          <div id="ingRows" class="ing-rows"></div>
+          <p class="row-warn" id="ingWarn" role="status" hidden></p>
+          <div class="ing-actions">
+            <button type="button" class="btn btn-ghost" id="addRowBtn">+ 재료 추가</button>
+            <span class="ing-summary" id="ingSummary">재료 합계 450원 → 로스 5% 반영 472.5원</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="lossPct">로스율 <span class="unit">%</span></label>
+              <input type="number" id="lossPct" inputmode="decimal" min="0" max="100" step="1" value="5" autocomplete="off">
+              <p class="hint">원두·우유 폐기와 추출 손실을 반영해요. 원재료 합계에 (1 + 로스율)을 곱해요.</p>
+            </div>
+            <div class="field">
+              <label for="packCost">포장·부자재 <span class="unit">원 / 1잔</span></label>
+              <input type="number" id="packCost" inputmode="numeric" min="0" step="10" value="250" autocomplete="off">
+              <p class="hint">컵·뚜껑·빨대·봉투·냅킨 등 한 잔에 드는 합계예요.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 인건비·고정비·수수료 -->
+        <section class="dash-card" id="cardLabor" aria-labelledby="hLabor">
+          <div class="card-head">
+            <span class="card-no">03</span>
+            <h2 id="hLabor">인건비 · 고정비 · 수수료</h2>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="wage">시급 <span class="unit">원</span></label>
+              <input type="number" id="wage" inputmode="numeric" min="0" step="10" value="10700" autocomplete="off">
+              <p class="hint">2027년 최저임금 시간급(10,700원)이 기본값이에요. 보수는 직접 입력하세요.</p>
+            </div>
+            <div class="field">
+              <label for="minutes">1잔 평균 제조·제공 시간 <span class="unit">분</span></label>
+              <input type="number" id="minutes" inputmode="decimal" min="0" max="120" step="0.5" value="3" autocomplete="off">
+              <p class="hint">주문을 받아 건네기까지 걸리는 평균 시간이에요.</p>
+            </div>
+          </div>
+          <p class="hint helper-gray">바리스타 시급이 더 높으면 실제 시급으로 바꿔 주세요.</p>
+
+          <div class="field-row field-row-wide">
+            <div class="field">
+              <label for="monthlyFixed">월 고정비 합계 <span class="unit">원</span></label>
+              <input type="number" id="monthlyFixed" inputmode="numeric" min="0" step="10000" value="1650000" autocomplete="off">
+              <p class="hint">예: 월세 1,200,000 + 관리비 150,000 + 전기·가스·수도 200,000 + 기타 100,000 = 1,650,000원. <strong>인건비는 위에서 잔당으로 따로 계산하므로 여기 넣지 마세요.</strong></p>
+            </div>
+            <div class="field">
+              <label for="feePct">판매 수수료율 <span class="unit">%</span></label>
+              <input type="number" id="feePct" inputmode="decimal" min="0" max="100" step="0.1" value="0" autocomplete="off">
+              <p class="hint">카드 우대수수료는 가맹점 규모에 따라 다르고, 배달앱은 별도 요율이에요 — 실제 요율을 넣어 주세요.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="dailyCups">하루 판매 잔 수 <span class="unit">잔</span></label>
+              <input type="number" id="dailyCups" inputmode="numeric" min="0" step="1" value="80" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="daysPerMonth">월 영업일 수 <span class="unit">일</span></label>
+              <input type="number" id="daysPerMonth" inputmode="numeric" min="0" max="31" step="1" value="26" autocomplete="off">
+            </div>
+          </div>
+          <p class="hint">하루 판매 잔 수 × 월 영업일 수 = <strong id="monthlyCupsInline">2,080잔</strong> — 이 잔 수로 월 고정비를 나눠 한 잔에 배분해요.</p>
+        </section>
+      </div>
+
+      <div class="col-result">
+        <!-- 04 결과 -->
+        <section class="dash-card result-card" id="resultCard" aria-labelledby="hResult">
+          <div class="card-head">
+            <span class="card-no">04</span>
+            <h2 id="hResult">계산 결과</h2>
+            <span class="card-tag card-tag-live">실시간 자동 계산</span>
+          </div>
+
+          <div class="result-live" aria-live="polite">
+            <p class="result-menu" id="resultMenu">아메리카노 · 판매가 3,500원 (부가세 포함)</p>
+            <p class="result-label">1잔 총원가</p>
+            <p class="result-big" id="totalCost">2,051원</p>
+            <p class="result-sub" id="totalCostSub">판매가 3,500원 중 58.6%가 원가예요</p>
+
+            <div class="stat-grid">
+              <div class="stat stat-margin">
+                <span class="stat-label">1잔 마진</span>
+                <strong id="marginWon">1,449원</strong>
+              </div>
+              <div class="stat">
+                <span class="stat-label">마진율</span>
+                <strong id="marginRate">41.4%</strong>
+              </div>
+              <div class="stat">
+                <span class="stat-label">원가율</span>
+                <strong id="costRate">58.6%</strong>
+              </div>
+            </div>
+            <p class="hint formula-hint">마진율 = (판매가 − 1잔 총원가) ÷ 판매가 · 원가율 = 1잔 총원가 ÷ 판매가</p>
+
+            <p class="warn-box" id="priceWarn" role="status" hidden></p>
+
+            <dl class="result-list">
+              <div class="rrow rrow-sub">
+                <dt>원재료비 <span class="mini" id="lossLabel">로스 5% 반영</span></dt>
+                <dd id="costIngredient">473원</dd>
+              </div>
+              <div class="rrow rrow-sub">
+                <dt>포장·부자재</dt>
+                <dd id="costPack">250원</dd>
+              </div>
+              <div class="rrow rrow-sub">
+                <dt>인건비 <span class="mini" id="laborFormula">10,700원 × 3분 ÷ 60</span></dt>
+                <dd id="costLabor">535원</dd>
+              </div>
+              <div class="rrow rrow-sub">
+                <dt>고정비 배분 <span class="mini" id="fixedFormula">월 1,650,000원 ÷ 2,080잔</span></dt>
+                <dd id="costFixed">793원</dd>
+              </div>
+              <div class="rrow rrow-sub">
+                <dt>판매 수수료 <span class="mini" id="feeFormula">3,500원 × 0%</span></dt>
+                <dd id="costFee">0원</dd>
+              </div>
+              <div class="rrow rrow-total">
+                <dt>1잔 총원가</dt>
+                <dd id="totalCostList">2,051원</dd>
+              </div>
+            </dl>
+
+            <div class="stack-wrap">
+              <p class="stack-title">원가 구성 비율</p>
+              <div class="stack-bar" id="compBar" role="img" aria-label="원가 구성 비율"></div>
+              <ul class="stack-legend" id="compLegend"></ul>
+            </div>
+
+            <div class="target-box" id="targetBox">
+              <p class="target-label">목표 마진 <span id="targetMarginLabel">60%</span> 달성 판매가</p>
+              <p class="target-big" id="targetPrice">5,200원</p>
+              <p class="target-sub" id="targetDiff">현재 판매가보다 1,700원 올리면 목표 마진</p>
+              <p class="target-sub target-actual" id="targetActual">5,200원에서 실제 마진율 60.6%</p>
+              <p class="hint">목표 판매가 = (원재료비 + 부자재 + 인건비 + 고정비 배분) ÷ (1 − 목표 마진율 − 수수료율)을 <strong>100원 단위 올림</strong>. 수수료율이 0%면 1잔 총원가 ÷ (1 − 목표 마진율)과 같아요.</p>
+            </div>
+
+            <div class="bep-box" id="bepBox">
+              <p class="target-label">손익분기 잔 수 <span class="mini">월 고정비 ÷ (판매가 − 변동원가)</span></p>
+              <p class="target-big" id="bepCups">595잔</p>
+              <p class="target-sub" id="bepSub">한 달에 595잔 팔면 고정비를 건져요 · 하루 23잔(26일 영업 기준)</p>
+              <p class="target-sub" id="bepCompare">입력한 하루 80잔(월 2,080잔)이면 손익분기보다 1,485잔 더 팔아요</p>
+              <p class="hint" id="bepRule">변동원가 = 원재료(로스 반영) + 부자재 + 판매 수수료 = 722.5원, 1잔 공헌이익 2,777.5원. 인건비·고정비 배분은 잔당 원가에 들어가고, 이 손익분기는 고정비를 건지는 잔 수예요 — 인건비를 따로 주는 가게라면 인건비까지 건지려면 더 팔아야 해요.</p>
+              <p class="warn-box warn-loss" id="lossWarn" role="status" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-actions result-actions">
+            <button type="button" class="btn btn-primary" id="saveMenuBtn">이 메뉴 저장</button>
+            <button type="button" class="btn btn-ghost" id="copyBtn">결과 복사</button>
+            <button type="button" class="btn btn-ghost" id="printBtn">인쇄하기</button>
+          </div>
+          <p class="copy-status" id="resultStatus" role="status" aria-live="polite"></p>
+          <p class="result-note">계산은 소수점까지 그대로 하고 화면에는 <strong>원 단위 반올림</strong>·<strong>% 소수 첫째 자리</strong>로 보여줘요. 참고용 모의계산이며 실제 원가는 재고·로스·요금제에 따라 달라요.</p>
+        </section>
+      </div>
+    </div>
+
+    <div id="coupang-mid-slot" class="coupang-mid-slot" data-slot-state="off" hidden></div>
+
+    <!-- 05 저장한 메뉴 비교 -->
+    <section class="dash-card saved-card" id="savedCard" aria-labelledby="hSaved">
+      <div class="card-head">
+        <span class="card-no">05</span>
+        <h2 id="hSaved">저장한 메뉴 비교</h2>
+        <span class="card-tag" id="savedCount">0 / 10</span>
+      </div>
+      <p class="section-lead">‘이 메뉴 저장’을 누르면 지금 계산 결과를 이름과 함께 이 브라우저에 저장해요(최대 10개, 서버로 보내지 않아요). 같은 이름으로 다시 저장하면 최신 값으로 바뀌어요.</p>
+      <p class="saved-empty" id="savedEmpty">아직 저장한 메뉴가 없어요. 결과의 ‘이 메뉴 저장’을 누르면 아메리카노·카페라떼처럼 메뉴별 마진을 나란히 비교할 수 있어요.</p>
+      <div class="saved-table-wrap" id="savedTableWrap" hidden>
+        <table class="saved-table" id="savedTable">
+          <thead>
+            <tr>
+              <th scope="col">메뉴명</th>
+              <th scope="col">판매가</th>
+              <th scope="col">1잔 총원가</th>
+              <th scope="col">1잔 마진</th>
+              <th scope="col">마진율</th>
+              <th scope="col"><span class="sr-only">관리</span></th>
+            </tr>
+          </thead>
+          <tbody id="savedBody"></tbody>
+        </table>
+      </div>
+      <div class="saved-foot">
+        <button type="button" class="btn btn-ghost" id="clearBtn">전체 지우기</button>
+        <div class="clear-confirm" id="clearConfirm" hidden>
+          <span>입력값과 저장한 메뉴를 모두 지우고 처음 예시 값으로 되돌려요.</span>
+          <button type="button" class="btn btn-danger" id="clearApply">지우기</button>
+          <button type="button" class="btn btn-ghost" id="clearCancel">취소</button>
+        </div>
+      </div>
+      <p class="copy-status" id="savedStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 06 기준·출처 -->
+    <section class="dash-card guide-card" id="guideCard" aria-labelledby="guideTitle">
+      <div class="card-head">
+        <span class="card-no">06</span>
+        <h2 id="guideTitle">계산 기준 &amp; 공식 출처</h2>
+      </div>
+      <div class="guide-grid">
+        <div>
+          <h3>계산식 &amp; 표시 규칙</h3>
+          <ul>
+            <li><strong>원재료비</strong> — 재료마다 구매 가격 × (1잔 사용량 ÷ 구매량). 단위가 다르면 kg = 1,000g, L = 1,000ml로 환산하고, 무게(g·kg)와 부피(ml·L)처럼 단위 종류가 다른 줄은 계산에서 빼요. 잔당 원재료비 = 재료 합계 × (1 + 로스율 ÷ 100)</li>
+            <li><strong>인건비</strong> = 시급 × (1잔 평균 제조·제공 시간 ÷ 60)</li>
+            <li><strong>고정비 배분</strong> = 월 고정비 ÷ (하루 판매 잔 수 × 월 영업일 수)</li>
+            <li><strong>판매 수수료</strong> = 판매가 × 수수료율</li>
+            <li><strong>1잔 총원가</strong> = 원재료비 + 포장·부자재 + 인건비 + 고정비 배분 + 판매 수수료</li>
+            <li><strong>마진율</strong> = (판매가 − 1잔 총원가) ÷ 판매가 × 100 · <strong>원가율</strong> = 1잔 총원가 ÷ 판매가 × 100</li>
+            <li><strong>목표 마진 달성 판매가</strong> = (원재료비 + 포장·부자재 + 인건비 + 고정비 배분) ÷ (1 − 목표 마진율 − 수수료율), 100원 단위 올림. 수수료율이 0%면 1잔 총원가 ÷ (1 − 목표 마진율)과 같아요.</li>
+            <li><strong>손익분기 잔 수</strong> = 월 고정비 ÷ (판매가 − 변동원가), 올림. 변동원가 = 원재료비 + 포장·부자재 + 판매 수수료. 판매가가 변동원가보다 낮으면 팔수록 손해라 경고를 보여 줘요.</li>
+            <li><strong>표시 규칙</strong> — 계산은 소수점까지 그대로 하고, 금액은 원 단위 반올림, 비율은 소수 첫째 자리, 목표 판매가는 100원 올림, 손익분기 잔 수는 올림으로 보여 줘요.</li>
+          </ul>
+
+          <h3>부가세 10% 안내</h3>
+          <p class="guide-p">판매가는 손님이 내는 금액(<strong>부가세 포함</strong>) 기준으로 적어요. 이 계산기는 부가세를 따로 떼지 않은 단순화 금액으로 원가율·마진율을 보여 줘요. 부가세 과세사업자라면 판매가에 붙은 부가세 10% 중 매입세액을 뺀 금액을 내므로 실제 마진은 부가세를 함께 따져야 해요. 지금 판매가 <strong id="vatPrice">3,500원</strong> 기준 공급가액은 약 <strong id="vatSupply">3,182원</strong>, 부가세는 약 <strong id="vatAmount">318원</strong>(공급대가 ÷ 11)이에요. 매입세액 공제와 간이과세 여부에 따라 달라지니 실제 신고는 홈택스나 세무 전문가에게 확인하세요.</p>
+
+          <h3>판매 수수료율</h3>
+          <p class="guide-p">카드 우대수수료율은 가맹점 규모에 따라 다르고, 배달앱·간편결제는 각각 별도 요율을 써요. 기본값 0%는 수수료를 넣지 않은 상태이니 실제 계약 요율을 직접 입력해 주세요. 이 화면은 어떤 수수료율도 사실처럼 단정하지 않아요.</p>
+        </div>
+        <div>
+          <h3>2027년 최저임금 (시급 기본값 근거 · 2026-12-31 확인)</h3>
+          <ul>
+            <li><strong>시간급 10,700원</strong> — 고용노동부 고시 제2026-60호(2026-08-05), 2027-01-01 ~ 2027-12-31 적용</li>
+            <li><strong>월 환산액 2,236,300원</strong> — 주 소정근로 40시간, 월 환산 기준시간 209시간(주당 유급주휴 8시간 포함) 기준</li>
+            <li>2026년 시간급 10,320원보다 <strong>380원(3.7%) 인상</strong>, 사업의 종류별 구분 없이 모든 사업장에 같은 금액이 적용돼요.</li>
+            <li>최저임금은 매년 고시되므로 인건비 시급 기본값은 참고값이에요. 실제 지급 시급(주휴·수당을 포함해 시간급으로 환산한 금액)으로 바꿔 주세요.</li>
+          </ul>
+          <h3>공식 출처</h3>
+          <ul class="source-list">
+            <li><a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회 — 2027년 적용 최저임금 고시(고용노동부 고시 제2026-60호)</a></li>
+            <li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부 — 2027년도 적용 최저임금 시간급 10,700원 보도자료(2026-08-05)</a></li>
+            <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 2027년 적용 최저임금 고시(행정규칙)</a></li>
+          </ul>
+          <h3>안내</h3>
+          <ul>
+            <li>로스율 기본값 5%는 시작점으로 제안한 값이에요. 한 달 구매량과 판매량을 비교해 실측에 가깝게 바꿔 주세요.</li>
+            <li>입력값과 저장한 메뉴는 이 브라우저에만 저장되고 서버로 보내지 않아요.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="disclaimer"><strong>참고용 모의계산입니다.</strong> 실제 원가는 재고·로스·시세·인건비·요금제·수수료율에 따라 달라져요. 이 페이지는 세무·법률·회계 자문이 아니며, 판매가·수수료율·시급은 실제 가게 조건으로 직접 입력해 확인하세요.</p>
+    </section>
+
+    <!-- 07 FAQ -->
+    <section class="dash-card faq-section" id="faqCard" aria-labelledby="faqTitle">
+      <div class="card-head">
+        <span class="card-no">07</span>
+        <h2 id="faqTitle">자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>카페 원가계산기는 어떻게 쓰나요?</summary>
+          <p>메뉴 이름과 판매가를 적고, 한 잔에 들어가는 원재료(구매 가격·구매량·1잔 사용량)와 로스율, 포장·부자재, 시급과 1잔 평균 제조·제공 시간, 월 고정비와 하루 판매 잔 수, 판매 수수료율을 넣으면 1잔 총원가·마진율·원가율, 목표 마진 달성 판매가, 손익분기 잔 수가 바로 바뀝니다. 기본 예시(아메리카노 3,500원)가 들어 있어 숫자만 바꿔 보면 되고, 입력값은 서버로 보내지 않고 브라우저에만 저장합니다.</p>
+        </details>
+        <details>
+          <summary>1잔 총원가는 어떻게 계산하나요?</summary>
+          <p>1잔 총원가 = 원재료비(로스 반영) + 포장·부자재 + 인건비 + 고정비 배분 + 판매 수수료입니다. 기본 예시로 원두 25,000원을 1,000g에 사서 18g 쓰면 450원이고, 로스율 5%를 반영하면 472.5원입니다. 인건비는 10,700원 × 3분 ÷ 60 = 535원, 고정비 배분은 1,650,000원 ÷ 2,080잔 = 793.3원, 부자재 250원, 수수료 0원을 더해 1잔 총원가 2,050.8원(화면 표시 2,051원)입니다.</p>
+        </details>
+        <details>
+          <summary>로스율은 무엇이고 몇 퍼센트로 넣어야 하나요?</summary>
+          <p>로스율은 원두·우유 폐기, 추출 손실처럼 사서 들인 양 중 실제로 잔에 담기지 않는 비율입니다. 원재료 합계에 (1 + 로스율)을 곱해 반영해요. 기본값 5%는 시작점으로 제안한 값이며, 가게의 한 달 구매량과 판매량을 비교해 실측에 가깝게 바꾸는 것이 정확합니다.</p>
+        </details>
+        <details>
+          <summary>마진율과 원가율은 어떻게 다른가요?</summary>
+          <p>마진율 = (판매가 − 1잔 총원가) ÷ 판매가 × 100이고, 원가율 = 1잔 총원가 ÷ 판매가 × 100입니다. 두 비율의 합은 100%입니다. 기본 예시(판매가 3,500원, 1잔 총원가 2,051원)라면 마진율 41.4%, 원가율 58.6%입니다.</p>
+        </details>
+        <details>
+          <summary>목표 마진 달성 판매가는 어떻게 정해지나요?</summary>
+          <p>수수료를 뺀 원가를 (1 − 목표 마진율 − 수수료율)로 나눈 뒤 100원 단위로 올림합니다. 수수료율이 0%라면 1잔 총원가 ÷ (1 − 목표 마진율)과 같습니다. 기본 예시에서 목표 마진율 60%면 2,050.8원 ÷ 0.4 = 5,126.9원을 100원 올림한 5,200원이고, 이 가격의 실제 마진율은 60.6%입니다.</p>
+        </details>
+        <details>
+          <summary>손익분기 잔 수는 어떻게 계산하나요?</summary>
+          <p>월 고정비 ÷ (판매가 − 변동원가)를 올림합니다. 변동원가는 원재료비(로스 반영) + 포장·부자재 + 판매 수수료입니다. 판매가가 변동원가보다 낮으면 팔수록 손해라서 손익분기 대신 경고를 보여 줍니다. 기본 예시는 변동원가 722.5원, 1잔 공헌이익 2,777.5원이라 1,650,000원 ÷ 2,777.5원 = 594.1잔을 올림한 595잔입니다. 인건비와 고정비 배분은 잔당 원가에 포함되며, 손익분기는 고정비를 건지는 잔 수이므로 인건비까지 건지려면 그보다 더 팔아야 합니다.</p>
+        </details>
+        <details>
+          <summary>2027년 최저임금은 얼마인가요?</summary>
+          <p>2027년 1월 1일부터 12월 31일까지 적용되는 최저임금은 시간급 10,700원, 월 환산 2,236,300원(주 소정근로 40시간, 월 환산 기준시간 209시간, 주당 유급주휴 8시간 포함)입니다. 고용노동부 고시 제2026-60호(2026년 8월 5일)로 고시되었고 2026년 시간급 10,320원보다 380원(3.7%) 인상되었습니다. 최저임금은 매년 고시되므로 시급 기본값은 참고값이며, 실제 지급 시급으로 바꿔 주세요.</p>
+        </details>
+        <details>
+          <summary>판매가에 부가세가 포함된 금액인가요?</summary>
+          <p>판매가는 손님이 내는 금액(부가세 포함) 기준으로 적습니다. 이 계산기는 부가세를 따로 떼지 않은 단순화 금액으로 원가율과 마진율을 보여 줍니다. 부가세 과세사업자라면 판매가 3,500원 중 부가세가 약 318원(공급가액 약 3,182원)이므로 매입세액 공제까지 따지면 실제 마진은 달라질 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>카드 수수료나 배달앱 수수료는 얼마로 넣어야 하나요?</summary>
+          <p>카드 우대수수료율은 가맹점 규모에 따라 다르고 배달앱·간편결제는 각각 별도 요율을 씁니다. 기본값 0%는 수수료를 넣지 않은 상태이니, 실제 계약 요율을 직접 입력해 주세요. 이 계산기는 어떤 수수료율도 사실처럼 단정하지 않습니다.</p>
+        </details>
+        <details>
+          <summary>저장한 메뉴는 어디에 보관되나요?</summary>
+          <p>이 브라우저의 localStorage에만 저장되며 서버로 보내지 않습니다(최대 10개). 같은 이름으로 다시 저장하면 최신 값으로 바뀌고, '전체 지우기'로 입력값과 저장한 메뉴를 모두 지울 수 있습니다. 다른 기기나 다른 브라우저와는 공유되지 않습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <div id="paid-kit-slot" class="slot" hidden></div>
+    <div id="coupang-banner-slot" class="slot" hidden></div>
+  </main>
+
+  <div class="sticky-summary" id="stickySummary" aria-hidden="false">
+    <a class="sticky-link" href="#resultCard" aria-label="계산 결과로 이동">
+      <span class="sticky-items">
+        <span class="sticky-item"><small>1잔 총원가</small><strong id="stickyCost">2,051원</strong></span>
+        <span class="sticky-divider" aria-hidden="true"></span>
+        <span class="sticky-item"><small>마진율</small><strong id="stickyMargin">41.4%</strong></span>
+      </span>
+      <span class="sticky-go">결과 보기 <span aria-hidden="true">↓</span></span>
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">한잔 셈</p>
+      <p class="footer-note">카페 원가계산기 — 한 잔 원가·마진·목표 판매가·손익분기 계산 · 참고용 모의계산이며 세무·법률·회계 자문이 아닙니다.</p>
+      <p class="footer-note footer-small">기준 확인일 2026-12-31 · 입력값과 저장한 메뉴는 서버로 전송되지 않고 이 브라우저에만 저장됩니다. · © 2026 한잔 셈</p>
+      <div class="a2hs-slot" data-a2hs data-a2hs-lang="ko"></div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="a2hs.js"></script>
+  <script src="app.js"></script>
+  <!-- Private, cookie-less visitor stats (GoatCounter) — dashboard visible only to the logged-in owner -->
+  <script data-goatcounter="https://koreansumilim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
